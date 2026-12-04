@@ -118,7 +118,7 @@ export const quiz = mysqlTable("quiz", {
 export const question = mysqlTable(
   "question",
   {
-    id: int("id").notNull(),
+    id: int("id").notNull().unique("question_id_unique"),
     quizId: int("quizId").notNull().references(() => quiz.id, { onDelete: "cascade" }),
     type: varchar("type", { length: 50 }).notNull().default("multiple choice"),
     answer: varchar("answer", { length: 255 }).notNull(),

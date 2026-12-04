@@ -92,6 +92,8 @@ CREATE TABLE `question` (
 	`creTime` date NOT NULL DEFAULT (CURRENT_DATE()),
 	`teacherId` int NOT NULL,
 	CONSTRAINT `pk_question` PRIMARY KEY(`id`,`quizId`),
+	-- MySQL 8.4+ requires a FK target to be a full unique key; option/answerRecord reference question(id)
+	CONSTRAINT `question_id_unique` UNIQUE(`id`),
 	CONSTRAINT `chk_question_type` CHECK (`type` IN ('multiple choice','true/false','short answer'))
 );
 --> statement-breakpoint
